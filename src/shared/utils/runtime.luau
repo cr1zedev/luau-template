@@ -1,7 +1,7 @@
 const requiredModules: { [number]: Module } = {}
 
 type settings<T = {}> = {
-	read publicFunctions: T,
+	read public: T,
 	read start: () -> (),
 	read priority: number?,
 }
@@ -32,7 +32,7 @@ const function addPath(directory: Instance, folder: string)
 		error(`Directory folder cannot be found {folder}`)
 	end
 	for _, module: ModuleScript in path:GetChildren() do
-		if not module:IsA('ModuleScript') then
+		if not module:IsA 'ModuleScript' then
 			continue
 		end
 
@@ -52,11 +52,15 @@ const function start()
 	end
 end
 
-const function registerModule<T>(settings: Module<T>): Module<T>
+const function registerModule<T, U>(settings: {
+	read public: T?,
+	read start: () -> (),
+	read priority: U?,
+}): Module<T>
 	return {
-		start = settings.start or function() end,
+		start = settings.start,
 		priority = settings.priority or 1,
-		publicFunctions = settings.publicFunctions or {},
+		public = settings.public or {},
 	}
 end
 
