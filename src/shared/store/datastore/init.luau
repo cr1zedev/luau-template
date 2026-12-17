@@ -1,4 +1,4 @@
-const ReplicatedStorage = game:GetService('ReplicatedStorage')
+const ReplicatedStorage = game:GetService 'ReplicatedStorage'
 
 const playerDataTemplate = require(script['player-data-template'])
 

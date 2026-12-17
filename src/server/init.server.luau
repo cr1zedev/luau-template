@@ -1,4 +1,4 @@
-const ReplicatedStorage = game:GetService('ReplicatedStorage')
+const ReplicatedStorage = game:GetService 'ReplicatedStorage'
 
 const runtime = require(ReplicatedStorage.shared.utils.runtime)
 

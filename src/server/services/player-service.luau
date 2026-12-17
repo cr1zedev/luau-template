@@ -1,15 +1,15 @@
-const Players = game:GetService('Players')
-const ReplicatedStorage = game:GetService('ReplicatedStorage')
-const RunService = game:GetService('RunService')
-const ServerScriptService = game:GetService('ServerScriptService')
+const Players = game:GetService 'Players'
+const ReplicatedStorage = game:GetService 'ReplicatedStorage'
+const RunService = game:GetService 'RunService'
+const ServerScriptService = game:GetService 'ServerScriptService'
 
 const profilestore = require(ServerScriptService['server-packages'].profilestore)
 
 const charm = require(ReplicatedStorage.packages.charm)
 const datastore = require(ReplicatedStorage.shared.store.datastore)
 
-const runtime = require(ReplicatedStorage.shared.utils.runtime)
 const player_util = require(ReplicatedStorage.shared.utils['player-util'])
+const runtime = require(ReplicatedStorage.shared.utils.runtime)
 
 const PlayerStore = profilestore.New('Test', datastore.playerDataTemplate :: any)
 
@@ -42,7 +42,7 @@ const function LoadProfile(player: Player): profilestore.Profile<datastore.playe
 		})
 
 	if not profile then
-		player:Kick('Data error occured. Please rejoin.')
+		player:Kick 'Data error occured. Please rejoin.'
 		return nil
 	end
 
@@ -55,7 +55,7 @@ const function LoadProfile(player: Player): profilestore.Profile<datastore.playe
 	end
 
 	profile.OnSessionEnd:Connect(function()
-		player:Kick('Data error occured. Please rejoin.')
+		player:Kick 'Data error occured. Please rejoin.'
 	end)
 
 	return profile
@@ -79,7 +79,7 @@ const function OnPlayer(player: Player)
 	const promise = player_util.promisePlayerDisconnected(player)
 
 	if not promise then
-		error('No promise has been created!')
+		error 'No promise has been created!'
 	end
 
 	promise:andThen(function()
@@ -116,7 +116,7 @@ end
 
 return runtime.registerModule {
 	start = start,
-	publicFunctions = {
+	public = {
 		addListener = addListener,
 		addRemovingListener = addRemovingListener,
 	},

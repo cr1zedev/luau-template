@@ -1,11 +1,11 @@
-const ReplicatedStorage = game:GetService('ReplicatedStorage')
-const ServerScriptService = game:GetService('ServerScriptService')
+const ReplicatedStorage = game:GetService 'ReplicatedStorage'
+const ServerScriptService = game:GetService 'ServerScriptService'
 
 const charm = require(ReplicatedStorage.packages.charm)
-const player_service = require(script.Parent['player-service'])
-const eventsServer = require(ServerScriptService['events-server'])
 const charmSync = require(ReplicatedStorage.packages['charm-sync'])
 const datastore = require(ReplicatedStorage.shared.store.datastore)
+const eventsServer = require(ServerScriptService['events-server'])
+const player_service = require(script.Parent['player-service'])
 const runtime = require(ReplicatedStorage.shared.utils.runtime)
 
 const charmServer = charmSync.server
@@ -21,7 +21,7 @@ const function start()
 		})
 	end)
 
-	player_service.publicFunctions.addRemovingListener(function(player: Player)
+	player_service.public.addRemovingListener(function(player: Player)
 		charmServer.removeClient(player)
 	end)
 

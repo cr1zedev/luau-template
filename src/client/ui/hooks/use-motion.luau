@@ -1,5 +1,5 @@
-const ReplicatedStorage = game:GetService('ReplicatedStorage')
-const RunService = game:GetService('RunService')
+const ReplicatedStorage = game:GetService 'ReplicatedStorage'
+const RunService = game:GetService 'RunService'
 
 const ripple = require(ReplicatedStorage.packages.ripple)
 const vide = require(ReplicatedStorage.packages.vide)

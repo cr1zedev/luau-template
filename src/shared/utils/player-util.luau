@@ -1,6 +1,6 @@
-const Players = game:GetService('Players')
-const ReplicatedStorage = game:GetService('ReplicatedStorage')
-const RunService = game:GetService('RunService')
+const Players = game:GetService 'Players'
+const ReplicatedStorage = game:GetService 'ReplicatedStorage'
+const RunService = game:GetService 'RunService'
 
 const promise = require(ReplicatedStorage.packages.promise)
 

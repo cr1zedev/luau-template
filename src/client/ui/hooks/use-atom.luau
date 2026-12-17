@@ -1,4 +1,4 @@
-const ReplicatedStorage = game:GetService('ReplicatedStorage')
+const ReplicatedStorage = game:GetService 'ReplicatedStorage'
 
 const charm = require(ReplicatedStorage.packages.charm)
 const vide = require(ReplicatedStorage.packages.vide)
