@@ -15,18 +15,15 @@ type removingListeners = (Player, datastore.playerData) -> ()
 const listeners: { [number]: loadedListener } = {}
 const removingListeners: { [number]: removingListeners } = {}
 
+--[[
+ call it before start runs
+]]
 const function addListener(callback: loadedListener)
 	table.insert(listeners, callback)
 end
 
 const function addRemovingListener(callback: removingListeners)
 	table.insert(removingListeners, callback)
-end
-
-const function handleEvents() end
-
-const function onCharacter(character: Model)
-	-- character:AddTag(tags.character)
 end
 
 const function LoadProfile(player: Player): profilestore.Profile<datastore.playerData>?
@@ -57,40 +54,36 @@ const function LoadProfile(player: Player): profilestore.Profile<datastore.playe
 	return profile
 end
 
-const function OnPlayer(player: Player)
-	const Profile = LoadProfile(player)
-	if not Profile then
+const function onPlayer(player: Player)
+	const profile = LoadProfile(player)
+	if not profile then
 		return
 	end
 
-	datastore.set(player, Profile.Data)
+	datastore.set(player, profile.Data)
 
 	const cleanup = charm.subscribe(datastore.selectData(player), function(current)
 		if not current then
 			return
 		end
-		Profile.Data = current
+		profile.Data = current
 	end)
+
+	const function cleanupClosure()
+		cleanup()
+		datastore.removeData(player)
+		profile:EndSession()
+	end
 
 	const promise = player_util.promisePlayerDisconnected(player)
 
 	if not promise then
-		error 'No promise has been created!'
+		cleanupClosure()
+		return
 	end
 
 	promise:andThen(function()
-		RunService.Stepped:Wait()
-		cleanup()
-		datastore.removeData(player)
-		Profile:EndSession()
-	end)
-
-	if player.Character then
-		onCharacter(player.Character)
-	end
-
-	player.CharacterAdded:Connect(function(character: Model)
-		onCharacter(character)
+		cleanupClosure()
 	end)
 
 	for _, callbacks in listeners do
@@ -99,15 +92,27 @@ const function OnPlayer(player: Player)
 end
 
 const function onPlayerLeaving(player: Player)
+	const data = datastore.get(player)
+
+	if not data then
+		return
+	end
+
 	for _, listener in removingListeners do
-		task.spawn(listener, player, datastore.get(player))
+		task.spawn(listener, player, data)
+	end
+end
+
+const function loadMissedPlayers()
+	for _, player in Players:GetPlayers() do
+		task.spawn(onPlayer, player)
 	end
 end
 
 const function start()
-	Players.PlayerAdded:Connect(OnPlayer)
+	Players.PlayerAdded:Connect(onPlayer)
 	Players.PlayerRemoving:Connect(onPlayerLeaving)
-	handleEvents()
+	loadMissedPlayers()
 end
 
 return runtime.registerModule {

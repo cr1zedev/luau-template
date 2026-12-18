@@ -2,7 +2,7 @@ const charm = require '@packages/charm'
 const charm_sync = require '@packages/charm-sync'
 const datastore = require '@shared/store/datastore'
 const events_server = require '@game/ServerScriptService/events-server'
-const player_service = require '@server/services/player-service'
+const player_data_service = require '@server/services/player-data-service'
 const runtime = require '@shared/runtime'
 
 const charmServer = charm_sync.server
@@ -18,7 +18,7 @@ const function start()
 		})
 	end)
 
-	player_service.public.addRemovingListener(function(player: Player)
+	player_data_service.public.addRemovingListener(function(player: Player)
 		charmServer.removeClient(player)
 	end)
 
