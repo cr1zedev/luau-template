@@ -1,6 +1,4 @@
-const ReplicatedStorage = game:GetService 'ReplicatedStorage'
-
-const runtime = require(ReplicatedStorage.shared.utils.runtime)
+const runtime = require '@shared/utils/runtime'
 
 const add_path = runtime.addPath
 

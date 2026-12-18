@@ -11,6 +11,10 @@
         "$path": "src/shared"
       },
 
+      ".config": {
+        "$path": "src/aliases/replicated-storage.luau"
+      },
+
       "client": {
           "$path": "src/client"  
       },
@@ -31,6 +35,10 @@
 
        "server-packages": {
         "$path": "roblox_server_packages"
+      },
+
+         ".config": {
+        "$path": "src/aliases/server-script-service.luau"
       },
 
         "events-server": {

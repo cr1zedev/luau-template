@@ -1,12 +1,11 @@
 const Players = game:GetService 'Players'
-const ReplicatedStorage = game:GetService 'ReplicatedStorage'
 
-const charmSync = require(ReplicatedStorage.packages['charm-sync'])
-const datastore = require(ReplicatedStorage.shared.store.datastore)
-const events_client = require(ReplicatedStorage['events-client'])
-const runtime = require(ReplicatedStorage.shared.utils.runtime)
+const charm_sync = require '@packages/charm-sync'
+const datastore = require '@shared/store/datastore'
+const events_client = require '@game/ReplicatedStorage/events-client'
+const runtime = require '@shared/utils/runtime'
 
-const charmClient = charmSync.client
+const charmClient = charm_sync.client
 
 const player = Players.LocalPlayer
 

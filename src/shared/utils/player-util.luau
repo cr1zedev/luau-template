@@ -1,8 +1,7 @@
 const Players = game:GetService 'Players'
-const ReplicatedStorage = game:GetService 'ReplicatedStorage'
 const RunService = game:GetService 'RunService'
 
-const promise = require(ReplicatedStorage.packages.promise)
+const promise = require '@packages/promise'
 
 const function promisePlayerDisconnected(player: Player): promise.TypedPromise<Player, Enum.PlayerExitReason>?
 	if not player:IsDescendantOf(Players) then

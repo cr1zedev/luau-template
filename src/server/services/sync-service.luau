@@ -1,19 +1,16 @@
-const ReplicatedStorage = game:GetService 'ReplicatedStorage'
-const ServerScriptService = game:GetService 'ServerScriptService'
+const charm = require '@packages/charm'
+const charm_sync = require '@packages/charm-sync'
+const datastore = require '@shared/store/datastore'
+const events_server = require '@game/ServerScriptService/events-server'
+const player_service = require '@server/services/player-service'
+const runtime = require '@shared/utils/runtime'
 
-const charm = require(ReplicatedStorage.packages.charm)
-const charmSync = require(ReplicatedStorage.packages['charm-sync'])
-const datastore = require(ReplicatedStorage.shared.store.datastore)
-const eventsServer = require(ServerScriptService['events-server'])
-const player_service = require(script.Parent['player-service'])
-const runtime = require(ReplicatedStorage.shared.utils.runtime)
-
-const charmServer = charmSync.server
+const charmServer = charm_sync.server
 
 const computed = charm.computed
 
 const function start()
-	eventsServer.charmSync.RequestState.on(function(player: Player)
+	events_server.charmSync.RequestState.on(function(player: Player)
 		charmServer.addSignalsToClient(player, {
 			[`playerData{player.User.Id}`] = computed(function()
 				return datastore.get(player)
@@ -26,7 +23,7 @@ const function start()
 	end)
 
 	charmServer.connect(function(client, payloads)
-		eventsServer.charmSync.StatePacket.fire(client, payloads)
+		events_server.charmSync.StatePacket.fire(client, payloads)
 	end)
 end
 

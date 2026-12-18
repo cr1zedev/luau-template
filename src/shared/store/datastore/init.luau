@@ -1,10 +1,7 @@
-const ReplicatedStorage = game:GetService 'ReplicatedStorage'
+const charm = require '@packages/charm'
+const player_data_template = require '@shared/store/datastore/player-data-template'
 
-const playerDataTemplate = require(script['player-data-template'])
-
-const charm = require(ReplicatedStorage.packages.charm)
-
-export type playerData = typeof(playerDataTemplate)
+export type playerData = typeof(player_data_template)
 
 const function toUserId(player: Player): string
 	return `playerData` .. player.User.Id
@@ -68,7 +65,7 @@ return {
 	setData = setData,
 	getData = getData,
 	removeData = removeData,
-	playerDataTemplate = playerDataTemplate,
+	playerDataTemplate = player_data_template,
 	awaitLocalData = awaitLocalData,
 	selectData = selectData,
 }

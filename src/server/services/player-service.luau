@@ -1,15 +1,11 @@
 const Players = game:GetService 'Players'
-const ReplicatedStorage = game:GetService 'ReplicatedStorage'
 const RunService = game:GetService 'RunService'
-const ServerScriptService = game:GetService 'ServerScriptService'
 
-const profilestore = require(ServerScriptService['server-packages'].profilestore)
-
-const charm = require(ReplicatedStorage.packages.charm)
-const datastore = require(ReplicatedStorage.shared.store.datastore)
-
-const player_util = require(ReplicatedStorage.shared.utils['player-util'])
-const runtime = require(ReplicatedStorage.shared.utils.runtime)
+const charm = require '@packages/charm'
+const datastore = require '@shared/store/datastore'
+const player_util = require '@shared/utils/player-util'
+const profilestore = require '@game/ServerScriptService/server-packages/profilestore'
+const runtime = require '@shared/utils/runtime'
 
 const PlayerStore = profilestore.New('Test', datastore.playerDataTemplate :: any)
 

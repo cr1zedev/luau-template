@@ -1,7 +1,5 @@
-const ReplicatedStorage = game:GetService 'ReplicatedStorage'
-
-const charm = require(ReplicatedStorage.packages.charm)
-const vide = require(ReplicatedStorage.packages.vide)
+const charm = require '@packages/charm'
+const vide = require '@packages/vide'
 
 const function useAtom<State>(callback: () -> State): () -> State
 	const state = vide.source(callback())

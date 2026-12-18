@@ -1,6 +1,4 @@
-const ReplicatedStorage = game:GetService 'ReplicatedStorage'
-
-const vide = require(ReplicatedStorage.packages.vide)
+const vide = require '@packages/vide'
 
 const create = vide.create
 

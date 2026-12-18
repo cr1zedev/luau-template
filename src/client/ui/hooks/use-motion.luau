@@ -1,8 +1,7 @@
-const ReplicatedStorage = game:GetService 'ReplicatedStorage'
 const RunService = game:GetService 'RunService'
 
-const ripple = require(ReplicatedStorage.packages.ripple)
-const vide = require(ReplicatedStorage.packages.vide)
+const ripple = require '@packages/ripple'
+const vide = require '@packages/vide'
 
 const cleanup = vide.cleanup
 const source = vide.source
