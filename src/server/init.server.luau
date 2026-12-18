@@ -1,10 +1,8 @@
-const runtime = require '@shared/utils/runtime'
+const runtime = require '@shared/runtime'
 
 const add_path = runtime.addPath
 
-const directory = script
-
-add_path(directory, 'services')
-add_path(directory, 'components')
+add_path 'ServerScriptService/server/services'
+add_path 'ServerScriptService/server/components'
 
 runtime.start()

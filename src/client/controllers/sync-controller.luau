@@ -3,7 +3,7 @@ const Players = game:GetService 'Players'
 const charm_sync = require '@packages/charm-sync'
 const datastore = require '@shared/store/datastore'
 const events_client = require '@game/ReplicatedStorage/events-client'
-const runtime = require '@shared/utils/runtime'
+const runtime = require '@shared/runtime'
 
 const charmClient = charm_sync.client
 

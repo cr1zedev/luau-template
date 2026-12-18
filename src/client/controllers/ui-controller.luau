@@ -1,7 +1,7 @@
 const app = require '@client/ui/app'
 const datastore = require '@shared/store/datastore'
 const player_util = require '@shared/utils/player-util'
-const runtime = require '@shared/utils/runtime'
+const runtime = require '@shared/runtime'
 const vide = require '@packages/vide'
 
 const player = player_util.getLocalPlayer()

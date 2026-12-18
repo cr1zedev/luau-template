@@ -1,10 +1,8 @@
-const runtime = require '@shared/utils/runtime'
+const runtime = require '@shared/runtime'
 
 const add_path = runtime.addPath
 
-const directory = script
-
-add_path(directory, 'controllers')
-add_path(directory, 'components')
+add_path 'ReplicatedStorage/client/controllers'
+add_path 'ReplicatedStorage/client/components'
 
 runtime.start()

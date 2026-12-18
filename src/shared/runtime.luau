@@ -1,3 +1,4 @@
+const string_util = require '@shared/utils/string-util'
 const requiredModules: { [number]: Module } = {}
 
 type settings<T = {}> = {
@@ -26,12 +27,15 @@ const function safeRequire(module: ModuleScript): Module
 	return value
 end
 
-const function addPath(directory: Instance, folder: string)
-	const path = directory:FindFirstChild(folder)
-	if not path then
-		error(`Directory folder cannot be found {folder}`)
+const function addPath(src: string)
+	const directory = string_util.solvePath(src)
+
+	if not directory then
+		warn 'no directory'
+		return
 	end
-	for _, module: ModuleScript in path:GetChildren() do
+
+	for _, module: ModuleScript in directory:GetChildren() do
 		if not module:IsA 'ModuleScript' then
 			continue
 		end

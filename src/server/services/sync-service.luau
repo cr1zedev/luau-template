@@ -3,7 +3,7 @@ const charm_sync = require '@packages/charm-sync'
 const datastore = require '@shared/store/datastore'
 const events_server = require '@game/ServerScriptService/events-server'
 const player_service = require '@server/services/player-service'
-const runtime = require '@shared/utils/runtime'
+const runtime = require '@shared/runtime'
 
 const charmServer = charm_sync.server
 

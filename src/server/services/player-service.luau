@@ -5,7 +5,7 @@ const charm = require '@packages/charm'
 const datastore = require '@shared/store/datastore'
 const player_util = require '@shared/utils/player-util'
 const profilestore = require '@game/ServerScriptService/server-packages/profilestore'
-const runtime = require '@shared/utils/runtime'
+const runtime = require '@shared/runtime'
 
 const PlayerStore = profilestore.New('Test', datastore.playerDataTemplate :: any)
 
