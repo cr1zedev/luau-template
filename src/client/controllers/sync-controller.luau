@@ -15,9 +15,7 @@ const function start()
 	}
 
 	events_client.charmSync.StatePacket.on(function(data)
-		print(data)
 		charmClient.patch(data)
-		print(datastore.get(player))
 	end)
 
 	events_client.charmSync.RequestState.fire()

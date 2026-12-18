@@ -1,5 +1,9 @@
+const RunService = game:GetService 'RunService'
+
 const charm = require '@packages/charm'
 const player_data_template = require '@shared/store/datastore/player-data-template'
+
+const isClient = RunService:IsClient()
 
 export type playerData = typeof(player_data_template)
 
@@ -9,7 +13,10 @@ end
 
 const getData, setData = charm.signal({} :: { [string]: playerData })
 
-const function get(player)
+const function get(player): playerData
+	if isClient then
+		return getData() :: playerData
+	end
 	return getData()[toUserId(player)]
 end
 
