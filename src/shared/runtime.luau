@@ -7,6 +7,11 @@ type settings<T = {}> = {
 	read priority: number?,
 }
 
+const priorities = {
+	first = 2,
+	late = 1,
+}
+
 type Module<T = {}> = settings<T>
 
 const noValueMessage = `Module code did not return exactly one value`
@@ -69,6 +74,7 @@ const function registerModule<T, U>(settings: {
 end
 
 return {
+	priorities = priorities,
 	addPath = addPath,
 	safeRequire = safeRequire,
 	start = start,
